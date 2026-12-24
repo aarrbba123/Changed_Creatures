@@ -11,19 +11,19 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 
-import net.hhdsj.changed_creatures.network.KeyMessage;
+import net.hhdsj.changed_creatures.network.packets.KeyMessage;
 import net.hhdsj.changed_creatures.ChangedCreature;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = {Dist.CLIENT})
 public class ChangedCreatureModKeyMappings {
+    private static int time = 2;
 	public static final KeyMapping KEYA = new KeyMapping("key.changed_creatures.keya", GLFW.GLFW_KEY_P, "key.categories.ui") {
 		private boolean isDownOld = false;
-
 		@Override
 		public void setDown(boolean isDown) {
 			super.setDown(isDown);
 			if (isDownOld != isDown && isDown) {
-				ChangedCreature.PACKET_HANDLER.sendToServer(new KeyMessage(0, 0));
+				ChangedCreature.PACKETS.getPacketHandler().sendToServer(new KeyMessage(0, 0));
                 if (Minecraft.getInstance().player != null) {
                     KeyMessage.pressAction(Minecraft.getInstance().player, 0, 0);
                 }
@@ -39,10 +39,13 @@ public class ChangedCreatureModKeyMappings {
 		public void setDown(boolean isDown) {
 			super.setDown(isDown);
 			if (isDownOld != isDown && isDown) {
-				ChangedCreature.PACKET_HANDLER.sendToServer(new KeyMessage(2, 0));
-				if (Minecraft.getInstance().player != null) {
-					KeyMessage.pressAction(Minecraft.getInstance().player, 2, 0);
-				}
+                if (time == 0) {
+                    ChangedCreature.PACKETS.getPacketHandler().sendToServer(new KeyMessage(2, 0));
+                    time = 2;
+                }
+//				if (Minecraft.getInstance().player != null) {
+//					KeyMessage.pressAction(Minecraft.getInstance().player, 2, 0);
+//				}
 			}
 			isDownOld = isDown;
 		}
@@ -62,6 +65,7 @@ public class ChangedCreatureModKeyMappings {
 				KEYA.consumeClick();
 				ELYTRA_FLY.consumeClick();
 			}
+            if (time > 0) time --;
 		}
 	}
 }

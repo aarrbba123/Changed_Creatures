@@ -1,16 +1,22 @@
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        maven { url = 'https://lss233.littleservice.cn/repositories/minecraft' }
+        maven { url = 'https://maven.enginehub.org/repo/' }
+        //maven { url = 'https://maven.parchmentmc.org' }
+        //maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+
         mavenCentral()
     }
     dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '[6.0,6.2)', changing: true
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+        classpath "net.minecraftforge.gradle:ForgeGradle:[6.0,6.2)"
+        //classpath 'org.parchmentmc:librarian:1.+'
+        classpath 'org.spongepowered:mixingradle:0.7.38'
     }
 }
 
 apply plugin: 'net.minecraftforge.gradle'
+//apply plugin: 'org.parchmentmc.librarian.forgegradle'
 apply plugin: 'org.spongepowered.mixin'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
@@ -76,24 +82,32 @@ minecraft {
 
 repositories {
     mavenCentral()
-    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    maven { url = 'https://lss233.littleservice.cn/repositories/minecraft' }
+    //maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url = 'https://www.cursemaven.com' }
     maven { url = 'https://maven.blamejared.com' }
+
+    maven {
+        name = "Changed_Local_file"
+        url = uri("${rootProject.projectDir}/libs")
+    }
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
-    implementation fg.deobf("curse.maven:changed-661527:8217446")
-    implementation fg.deobf("curse.maven:changed-addon-plus-711303:8515645")
+    implementation fg.deobf("net.ltxprogrammer.changed:Changed-m1.20.1-f47.4.0:v0.16.0")
+    implementation fg.deobf("com.foxyas.changed_addon:Changed-Addon-Rework:3.0.0")
 
     implementation fg.deobf("xyz.brassgoggledcoders:PatchouliProvider:1.20.1-1.0.9-Snapshot.4")
     compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-85-FORGE:api")
     runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-85-FORGE")
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1")) {jarJar.ranged(it, "[0.4.1,)")}
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1")) {
+        jarJar.ranged(it, "[0.4.1,)")
+    }
 }
 
 mixin {

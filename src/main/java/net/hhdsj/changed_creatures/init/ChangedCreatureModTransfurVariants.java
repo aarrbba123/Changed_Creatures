@@ -2,10 +2,67 @@
  *    这些为注册类,请将注册写在这里,而不是其它地方!
  */
 package net.hhdsj.changed_creatures.init;
+import net.hhdsj.changed_creatures.entity.cat.LatexBlueveCatEntity;
+import net.hhdsj.changed_creatures.entity.dragon.DarkPurpleLatexDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexCrystalJellyDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonFemaleEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexEmberscalesMagmaDragonMaleEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexEyroEndDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexIqGoldDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexRadiaryDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexXuanJinDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexYunQiIceDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexbluedragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexiceDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexyunxqhotdragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexyunxqicedragonEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexDivineSwordKitsuneEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexEtanKindEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexFloraFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexGaoHuiFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexHyazintheFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexIngerteFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexLuoHongEarlySpringFoxDragonEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexOrangeFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexRadiationFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexYueXiFoxFemaleEntity;
+import net.hhdsj.changed_creatures.entity.protogen.ProtogenNyxarixEntity;
+import net.hhdsj.changed_creatures.entity.pup.BlackpupmaleEntity;
+import net.hhdsj.changed_creatures.entity.pup.InksugerEntity;
+import net.hhdsj.changed_creatures.entity.pup.WhitebluepupEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexEnkangDragonSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexKcahraSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexLuoLongDragonSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexQianGuiSharkEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexDarkPurpleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexFrostScaleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.wolf.DarkfuLatexWolfMaleEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexChengXiEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexDawnWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexFruitDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexNeondimnessWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexPeanutButterWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexPurplecoocwolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexSteppenWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexpurplewswolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexthreemonthwolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexIceFieldWolfDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexXuanJinWolfDragonEntity;
 //原版我的世界导入
 import net.foxyas.changedaddon.init.ChangedAddonAbilities;
-import net.hhdsj.changed_creatures.entity.boss.LatexNightOwlEntity;
-import net.hhdsj.changed_creatures.entity.simple.*;
+import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastEntity;
+import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlEntity;
+import net.hhdsj.changed_creatures.entity.cat.*;
+import net.hhdsj.changed_creatures.entity.dragon.*;
+import net.hhdsj.changed_creatures.entity.fox.*;
+import net.hhdsj.changed_creatures.entity.projectile.*;
+import net.hhdsj.changed_creatures.entity.protogen.*;
+import net.hhdsj.changed_creatures.entity.pup.*;
+import net.hhdsj.changed_creatures.entity.shark.*;
+import net.hhdsj.changed_creatures.entity.taur.*;
+import net.hhdsj.changed_creatures.entity.wolf.*;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.*;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.monster.*;
 //FORGE导入
@@ -29,7 +86,20 @@ import java.util.stream.Stream;
 @SuppressWarnings("unused")
 public class ChangedCreatureModTransfurVariants {
     public static final DeferredRegister<TransfurVariant<?>> REGISTRY = ChangedRegistry.TRANSFUR_VARIANT.createDeferred("changed_creatures");
-    //LATEX_INGERTE_FOX
+	public static final RegistryObject<TransfurVariant<LatexCyanProtogenEntity>> LATEX_CYAN_PROTOGEN =
+			REGISTRY.register("form_latex_cyan_protogen", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN)
+					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
+					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
+					.build());
+
+	public static final RegistryObject<TransfurVariant<AbyssNightmareDragonBeastEntity>> ABYSS_NIGHT_MARE_DRAGON_BEAST =
+			REGISTRY.register("form_abyss_night_mare_dragon_beast_boss", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.ABYSS_NIGHTMARE_DRAGON_BEAST)
+					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
+					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
+					.glide()
+					.scares(List.of(Creeper.class, Villager.class, Chicken.class))
+					.build());
+	//LATEX_INGERTE_FOX
     public static final RegistryObject<TransfurVariant<LatexIngerteFoxEntity>> LATEX_INGERTE_FOX =
             REGISTRY.register("form_latex_ingerte_wolf", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_INGERTE_FOX)
                     .addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
@@ -203,11 +273,9 @@ public class ChangedCreatureModTransfurVariants {
 
 	public static final RegistryObject<TransfurVariant<BlackpupmaleEntity>> BLACK_PUP_MALE = 
 			REGISTRY.register("form_black_pup", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.BLACK_PUP_MALE)
-				//.stepSize(0.7f)
 				.nightVision()
 				.transfurMode(TransfurMode.NONE)
 				.holdItemsInMouth()
-				//.reducedFall()
 				.build());
 
 	public static final RegistryObject<TransfurVariant<WhitebluepupEntity>> WHITE_BLUE_PUP = 
@@ -242,7 +310,7 @@ public class ChangedCreatureModTransfurVariants {
 				//.stepSize(0.7f)
 				.glide()
 				.scares(List.of(Creeper.class))
-				.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+				.addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
 				.transfurMode(TransfurMode.ABSORPTION)
 				.replicating()
 				.nightVision()
@@ -264,7 +332,7 @@ public class ChangedCreatureModTransfurVariants {
 					//.stepSize(0.7f)
 					.glide()
 					.scares(List.of(Creeper.class))
-					.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+					.addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
 					.replicating()
 					.nightVision()
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
@@ -274,7 +342,7 @@ public class ChangedCreatureModTransfurVariants {
 			REGISTRY.register("form_latex_yun_xq_ice_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_YUN_XQ_ICE_DRAGON)
 			//.stepSize(0.7f)
 				.glide()
-				.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+				.addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
 				.transfurMode(TransfurMode.ABSORPTION)
 				.replicating()
 				.nightVision()
@@ -293,7 +361,7 @@ public class ChangedCreatureModTransfurVariants {
 	public static final RegistryObject<TransfurVariant<LatexYunQiIceDragonEntity>> LATEX_YUN_QI_ICE_DRAGON =
 			REGISTRY.register("form_latex_yun_qi_ice_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_YUN_QI_ICE_DRAGON)
 					//.stepSize(0.7f)
-					.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+					.addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
 					.glide()
 					.extraJumps(2)
 					.transfurMode(TransfurMode.ABSORPTION)
@@ -315,7 +383,7 @@ public class ChangedCreatureModTransfurVariants {
 			REGISTRY.register("form_latex_night_owl_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_NIGHT_OWL_DRAGON)
 					//.stepSize(0.7f)
 					.addAbility(ChangedAddonAbilities.DODGE)
-					.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+					.addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
 					.addAbility(ChangedAddonAbilities.CLAWS)
 					.scares(List.of(Creeper.class))
 					.glide()
@@ -331,7 +399,7 @@ public class ChangedCreatureModTransfurVariants {
 			REGISTRY.register("form_latex_luo_hong_early_spring_fox_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_LUO_HONG_EARLY_SPRING_FOX_DRAGON)
 					//.stepSize(0.7f)
 					.addAbility(ChangedAddonAbilities.DODGE)
-					.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+					.addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
 					.addAbility(ChangedAddonAbilities.CLAWS)
 					.scares(List.of(Creeper.class))
 					.glide()
@@ -345,7 +413,7 @@ public class ChangedCreatureModTransfurVariants {
     public static final RegistryObject<TransfurVariant<LatexIqGoldDragonEntity>> LATEX_IQ_GOLD_DRAGON =
             REGISTRY.register("form_latex_iq_gold_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_IQ_GOLD_DRAGON)
                     //.stepSize(0.7f)
-                    .addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
+                    .addAbility(ChangedAddonAbilities.WING_FLAP_ABILITY)
                     .addAbility(ChangedAddonAbilities.CLAWS)
                     .scares(List.of(Creeper.class))
                     .glide()
@@ -358,7 +426,7 @@ public class ChangedCreatureModTransfurVariants {
 
 	public static final RegistryObject<TransfurVariant<LatexDarkPurpleDragonTaurEntity>> LATEX_DARK_PURPLE_DRAGON_TAUR =
 			REGISTRY.register("form_latex_dark_purple_dragon_taur", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_DARK_PURPLE_DRAGON_TAUR)
-					.addAbility(entityType -> ChangedCreatureModAbilities.TURN_FERA_LATEX_DARK_PURPLE.get())
+					.addAbility(ChangedCreatureModAbilities.TURN_FERA_LATEX_DARK_PURPLE)
 					.addAbility(ChangedCreatureModAbilities.BERRER_HYPNOSIE)
 					.scares(List.of(Creeper.class))
 					.replicating()
@@ -375,9 +443,8 @@ public class ChangedCreatureModTransfurVariants {
 	public static final RegistryObject<TransfurVariant<DarkPurpleLatexDragonEntity>> LATEX_DARK_PURPLE_DRAGON =
 			REGISTRY.register("form_latex_dark_purple_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_DARK_PURPLE_DRAGON)
 					//.stepSize(0.7f)
-					.addAbility(entityType -> ChangedAddonAbilities.WING_FLAP_ABILITY.get())
 					.addAbility(ChangedCreatureModAbilities.BERRER_HYPNOSIE)
-					.addAbility(entityType -> ChangedCreatureModAbilities.TURN_FERA_LATEX_DARK_PURPLE.get())
+					.addAbility(ChangedCreatureModAbilities.TURN_FERA_LATEX_DARK_PURPLE)
 					.scares(List.of(Creeper.class))
 					.glide()
 					.transfurMode(TransfurMode.ABSORPTION)
@@ -394,7 +461,6 @@ public class ChangedCreatureModTransfurVariants {
 					.replicating()
 					.nightVision()
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
-					.addAbility(ChangedAddonAbilities.TELEPORT)
 					.addAbility(ChangedAddonAbilities.CARRY)
 					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
 					.addAbility(ChangedAddonAbilities.DODGE)
@@ -442,7 +508,6 @@ public class ChangedCreatureModTransfurVariants {
 	public static final RegistryObject<TransfurVariant<LatexHyazintheFoxEntity>> LATEX_HYAZINTHE_FOX =
 			REGISTRY.register("form_latex_hyazinthe_fox", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_HYAZINTHE_FOX)
 					.addAbility(ChangedAddonAbilities.CLAWS)
-					.addAbility(ChangedCreatureModAbilities.CREATEBLUECRYSTALENTITYABILITY)
 					.addAbility(ChangedAddonAbilities.DODGE)
 					.transfurMode(TransfurMode.ABSORPTION)
 					.replicating()
@@ -515,7 +580,6 @@ public class ChangedCreatureModTransfurVariants {
 					.replicating()
 					.nightVision()
 					.canClimb()
-					.addAbility(ChangedAddonAbilities.TOGGLE_CLIMB)
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
 					.scares(List.of(Creeper.class))
 					.build());
@@ -527,7 +591,6 @@ public class ChangedCreatureModTransfurVariants {
 					.addAbility(ChangedAddonAbilities.SOFTEN_ABILITY)
 					.addAbility(ChangedAddonAbilities.DODGE)
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
-					.addAbility(ChangedAddonAbilities.TELEPORT)
 					.build());
 
 	public static final RegistryObject<TransfurVariant<LatexLuoLongDragonSharkEntity>> LATEX_LUOLONG_DRAGON_SHARK =
@@ -537,8 +600,6 @@ public class ChangedCreatureModTransfurVariants {
 					.addAbility(ChangedAddonAbilities.SOFTEN_ABILITY)
 					.addAbility(ChangedAddonAbilities.DODGE)
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
-					.addAbility(ChangedAddonAbilities.TELEPORT)
-					.addAbility(ChangedCreatureModAbilities.SHOOT_CRYSTAL_ARROW)
 					.breatheMode(TransfurVariant.BreatheMode.ANY)
 					.glide()
 					.build());
@@ -585,8 +646,6 @@ public class ChangedCreatureModTransfurVariants {
 	}
 
 }
-
-
 
 
 

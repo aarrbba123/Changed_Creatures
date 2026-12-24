@@ -11,13 +11,7 @@ public class ChangedCreatureModSounds {
 	public static final DeferredRegister<SoundEvent> REGISTRY =
 			DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ChangedCreature.MODID);
 
-	// ==================== 唱片音乐 ====================
-	public static final RegistryObject<SoundEvent> INK_SANS = register("music.ink_sans");
-	public static final RegistryObject<SoundEvent> THE_FLUFFY_HEARTBEAT_IN_THE_CUBICLE = register("music.the_fluffy_heartbeat_in_the_cubicle");
-	public static final RegistryObject<SoundEvent> ANIT_FURRY_MUSIC = register("music.anit_furry_music");
-	public static final RegistryObject<SoundEvent> FLUTEMUSICA_1RECORDS = register("music.flutemusica_1records");
-	public static final RegistryObject<SoundEvent> SRENING_OGG1 = register("music.srening_ogg1");
-
+	public static final RegistryObject<SoundEvent> ALPHA_BOSS_FIGHT_MUSIC_0 = register("music.boss_exp_alpha_0");
 
 	private static RegistryObject<SoundEvent> register(String id) {
 		return REGISTRY.register(id, () -> SoundEvent.createVariableRangeEvent(

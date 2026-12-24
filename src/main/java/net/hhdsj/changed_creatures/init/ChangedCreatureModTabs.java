@@ -77,9 +77,11 @@ public class ChangedCreatureModTabs {
 			tabData.accept(ChangedCreatureModBlocks.BLUE_CRYSTALORE.get().asItem()); // 修复：添加到标签页
 			tabData.accept(ChangedCreatureModBlocks.CATALYZER.get().asItem()); // 修复：添加到标签页
 			tabData.accept(ChangedCreatureModBlocks.LATEX_CRYSTAL_JELLY_GAS_CANISTER.get().asItem());
+			tabData.accept(ChangedCreatureModBlocks.DNA_WORKBENCH_BLOCK.get().asItem());
 			//tabData.accept(ChangedCreatureModBlocks.CRYO_SUBJECT_CHAMBER.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_DAWN_FUZZ_WALL.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_MOLTEN_CRYSTAL.get().asItem());
+			tabData.accept(ChangedCreatureModBlocks.ABYSS_CRYSTAL_BLOCK.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_DEEP_CRYSTAL_DRAGON_DOLL.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.FLOOR_SIGN_ECOLOGICAL_AREA.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.FLOOR_SIGN_GAS_AREA_WARNING.get().asItem());
@@ -99,6 +101,14 @@ public class ChangedCreatureModTabs {
 			tabData.accept(ChangedCreatureModItems.LUNAR_DAWNE_PICKAXE.get());
 			tabData.accept(ChangedCreatureModItems.LUNAR_DAWNE_SHOVEL.get());
 			tabData.accept(ChangedCreatureModItems.CURSED_SCYTHE.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_CRYSTAL.get());
+			tabData.accept(ChangedCreatureModItems.NIGHTMARE_HORN.get());
+			tabData.accept(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_ALLOY_INGOT.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_BLADE.get());
+			tabData.accept(ChangedCreatureModItems.NIGHTMARE_HORN_HELMET.get());
+			tabData.accept(ChangedCreatureModItems.SHADOW_DRAGON_SCALE_CHESTPLATE.get());
 			tabData.accept(ChangedCreatureModItems.CRYSTAL_JAVELIN.get());
 			tabData.accept(ChangedCreatureModItems.Impure_Frost_Condensed_Crystal_Cluster.get());
 			tabData.accept(ChangedCreatureModItems.Frost_Condensed_Crystal_Cluster.get());
@@ -112,6 +122,7 @@ public class ChangedCreatureModTabs {
 			tabData.accept(ChangedCreatureModItems.IMPUREURANIUMINGOT.get());
 			tabData.accept(ChangedCreatureModItems.LATEX_LAVA_CRYSTAL.get());
 			tabData.accept(ChangedCreatureModItems.LatexCrystalJellyItem.get());
+			tabData.accept(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
 			tabData.accept(ChangedCreatureModItems.PAINITE_ARMOR_HELMET.get());
 			tabData.accept(ChangedCreatureModItems.PAINITE_ARMOR_CHESTPLATE.get());
 			tabData.accept(ChangedCreatureModItems.PAINITE_ARMOR_LEGGINGS.get());

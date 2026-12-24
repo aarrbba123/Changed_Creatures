@@ -6,23 +6,36 @@
   "plugin": "net.hhdsj.changed_creatures.mixin.MixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "BeaconBlockEntityMixin",
     "CrashReportMixin",
     "changed.AbstractArmorStandMixin",
     "changed.EntityUtilMixin",
     "changed.ExoskeletonItemMixin",
+    "items.LatexSyringeMixin",
+    "items.SyringeMixin",
     "Player.FoodDataMixin",
+    "Player.LivingEntityMixin",
     "Player.PlayerHurtMixin",
     "Player.PlayerMixin"
   ],
   "client": [
     "client.gui.GuiMixin",
     "client.gui.InventoryScreenMixin",
+    "Player.CameraMixin",
     "Player.CrystalPlayerRendererMixin",
+    "Player.DisguisedLatexHumanModelMixin",
+    "Player.DisguiseEntityAccessor",
+    "Player.DisguiseHandMixin",
+    "Player.DisguiseLivingEntityAccessor",
     "Player.HumanoidArmorLayerMixin",
     "Player.HumanoidModelMixin",
-    "Player.MixinPlayerRenderer",
+    "Player.LatexArmorHumanModelAccessor",
+    "Player.LatexHumanModelAccessor",
+    "Player.LivingEntityRendererMixin",
+    "Player.LocalPlayerMixin",
     "Player.MixinPlayerRendererArm",
-    "Player.PlayerRendererWindMixin"
+    "Player.PlayerRendererWindMixin",
+    "Player.RendererOverrideMixin"
   ],
   "server": [
   ],
